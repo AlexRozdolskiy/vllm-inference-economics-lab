@@ -3,17 +3,22 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+CONFIG="$ROOT/workloads/concurrency-01.yaml"
 VLLM="${VLLM_BIN:-$HOME/.venv-vllm-metal/bin/vllm}"
-MODEL="${MODEL:-mlx-community/Qwen3-4B-4bit}"
+
+read_config() {
+  python3 "$ROOT/scripts/config.py" "$CONFIG" "$1"
+}
 
 if [[ ! -x "$VLLM" ]]; then
   echo "vllm not found at $VLLM" >&2
+  echo "Set VLLM_BIN to the vllm-metal binary." >&2
   exit 1
 fi
 
-exec "$VLLM" serve "$MODEL" \
-  --host 127.0.0.1 \
-  --port 8000 \
-  --gpu-memory-utilization 0.5 \
-  --max-model-len 1024 \
+exec "$VLLM" serve "$(read_config model)" \
+  --host "$(read_config host)" \
+  --port "$(read_config port)" \
+  --gpu-memory-utilization "$(read_config gpu_memory_utilization)" \
+  --max-model-len "$(read_config max_model_len)" \
   --disable-prefix-caching

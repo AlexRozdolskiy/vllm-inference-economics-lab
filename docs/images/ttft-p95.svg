@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img">
+<title>Time to first token, p95</title>
+<rect width="760" height="440" fill="#fafaf9"/>
+<text x="72" y="32" fill="#1c1917" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Time to first token, p95</text>
+<line x1="72" y1="56" x2="72" y2="376" stroke="#a8a29e" stroke-width="1"/>
+<line x1="72" y1="376" x2="732" y2="376" stroke="#a8a29e" stroke-width="1"/>
+<text x="72.0" y="412" text-anchor="middle" fill="#44403c" font-family="system-ui, sans-serif" font-size="13">1</text>
+<text x="237.0" y="412" text-anchor="middle" fill="#44403c" font-family="system-ui, sans-serif" font-size="13">2</text>
+<text x="402.0" y="412" text-anchor="middle" fill="#44403c" font-family="system-ui, sans-serif" font-size="13">4</text>
+<text x="567.0" y="412" text-anchor="middle" fill="#44403c" font-family="system-ui, sans-serif" font-size="13">8</text>
+<text x="732.0" y="412" text-anchor="middle" fill="#44403c" font-family="system-ui, sans-serif" font-size="13">16</text>
+<text x="380" y="432" text-anchor="middle" fill="#57534e" font-family="system-ui, sans-serif" font-size="13">Concurrency</text>
+<text x="18" y="220" text-anchor="middle" fill="#57534e" font-family="system-ui, sans-serif" font-size="13" transform="rotate(-90 18 220)">Milliseconds</text>
+<line x1="72" y1="376.0" x2="732" y2="376.0" stroke="#e7e5e4" stroke-width="1"/>
+<text x="64" y="380.0" text-anchor="end" fill="#57534e" font-family="system-ui, sans-serif" font-size="12">0</text>
+<line x1="72" y1="296.0" x2="732" y2="296.0" stroke="#e7e5e4" stroke-width="1"/>
+<text x="64" y="300.0" text-anchor="end" fill="#57534e" font-family="system-ui, sans-serif" font-size="12">3302</text>
+<line x1="72" y1="216.0" x2="732" y2="216.0" stroke="#e7e5e4" stroke-width="1"/>
+<text x="64" y="220.0" text-anchor="end" fill="#57534e" font-family="system-ui, sans-serif" font-size="12">6604</text>
+<line x1="72" y1="136.0" x2="732" y2="136.0" stroke="#e7e5e4" stroke-width="1"/>
+<text x="64" y="140.0" text-anchor="end" fill="#57534e" font-family="system-ui, sans-serif" font-size="12">9906</text>
+<line x1="72" y1="56.0" x2="732" y2="56.0" stroke="#e7e5e4" stroke-width="1"/>
+<text x="64" y="60.0" text-anchor="end" fill="#57534e" font-family="system-ui, sans-serif" font-size="12">13208</text>
+<line x1="72" y1="363.9" x2="732" y2="363.9" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="732" y="357.9" text-anchor="end" fill="#9a3412" font-family="system-ui, sans-serif" font-size="13">SLO 500 ms</text>
+<polyline fill="none" stroke="#9a3412" stroke-width="2.5" points="72.0,356.7 237.0,340.3 402.0,307.7 567.0,228.4 732.0,90.3"/>
+<circle cx="72.0" cy="356.7" r="4.5" fill="#9a3412"/>
+<circle cx="237.0" cy="340.3" r="4.5" fill="#9a3412"/>
+<circle cx="402.0" cy="307.7" r="4.5" fill="#9a3412"/>
+<circle cx="567.0" cy="228.4" r="4.5" fill="#9a3412"/>
+<circle cx="732.0" cy="90.3" r="4.5" fill="#9a3412"/>
+</svg>
