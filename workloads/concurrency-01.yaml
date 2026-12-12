@@ -1,0 +1,18 @@
+# Iteration 1 contract. The benchmark CLI takes a fixed request count,
+# not a wall-clock window. 16 prompts targets roughly 30-60 seconds at
+# concurrency 1 on this M4. Adjust this number once, before the rest of
+# the grid, if the first measured run falls outside that band.
+model: mlx-community/Qwen3-4B-4bit
+host: 127.0.0.1
+port: 8000
+prompt_tokens: 256
+output_tokens: 128
+temperature: 0
+seed: 42
+num_prompts: 16
+num_warmups: 4
+slo_ttft_p95_ms: 500
+slo_success_rate: 0.99
+gpu_memory_utilization: 0.5
+max_model_len: 1024
+concurrency: [1, 2, 4, 8, 16]
