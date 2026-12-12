@@ -56,6 +56,28 @@ Medians of three runs. Output tokens are 2048 in every run. Success rate is 100%
 | 8 | 22.13 | 92.55 | 6091 | 10804 | no |
 | 16 | 20.90 | 97.98 | 11793 | 10206 | no |
 
+Same medians. Each `█` is 2.5 output tokens per second. The SLO is TTFT p95 ≤ 0.50 s, which is shorter than the first row.
+
+```text
+concurrency   output tok/s                              TTFT p95
+        1     ████████████                              0.80 s
+        2     █████████████████████                     1.47 s
+        4     ███████████████████████████████           2.82 s
+        8     █████████████████████████████████████     6.09 s
+       16     ███████████████████████████████████████   11.79 s
+```
+
+Mac-seconds per million output tokens, same medians. Each `█` is 1,000 Mac-seconds.
+
+```text
+concurrency   Mac-seconds / million output tokens
+        1     █████████████████████████████████  32895
+        2     ███████████████████                18855
+        4     █████████████                      13075
+        8     ███████████                        10804
+       16     ██████████                         10206
+```
+
 ## Trailing concurrency 1
 
 Thermal check, not a candidate. JSON: `results/c1-after/`.
