@@ -1,0 +1,43 @@
+{
+  "primary_series": "2026-12-12-grid",
+  "slo_ttft_p95_ms": 500,
+  "slo_success_rate": 0.99,
+  "sessions": [
+    {
+      "id": "2026-12-12-grid",
+      "role": "primary",
+      "note": "One server session on 2026-12-12. Concurrency 1 raw JSON was overwritten by the thermal check and does not survive. Those three runs are the benchmark printout, not a later file.",
+      "points": [
+        {
+          "concurrency": 1,
+          "source": "benchmark-printout",
+          "runs": [
+            {"window_seconds": 75.86, "output_tokens_per_second": 27.0, "ttft_p95_ms": 1062, "output_tokens": 2048, "completed": 16, "failed": 0},
+            {"window_seconds": 66.25, "output_tokens_per_second": 30.91, "ttft_p95_ms": 798, "output_tokens": 2048, "completed": 16, "failed": 0},
+            {"window_seconds": 67.37, "output_tokens_per_second": 30.4, "ttft_p95_ms": 775, "output_tokens": 2048, "completed": 16, "failed": 0}
+          ]
+        },
+        {"concurrency": 2, "source": "json", "directory": "results/c2"},
+        {"concurrency": 4, "source": "json", "directory": "results/c4"},
+        {"concurrency": 8, "source": "json", "directory": "results/c8"},
+        {"concurrency": 16, "source": "json", "directory": "results/c16"}
+      ]
+    },
+    {
+      "id": "2026-12-12-thermal-check",
+      "role": "thermal-check",
+      "note": "Concurrency 1 repeated at the end of the primary session. Not a grid candidate. This directory was previously stored as results/c1 and was moved aside after the filename collision.",
+      "points": [
+        {"concurrency": 1, "source": "json", "directory": "results/c1-after"}
+      ]
+    },
+    {
+      "id": "2026-12-12-c1-rerun",
+      "role": "later-rerun",
+      "note": "A later session after the server had been stopped. Same protocol. It does not replace the primary concurrency-1 row.",
+      "points": [
+        {"concurrency": 1, "source": "json", "directory": "results/c1"}
+      ]
+    }
+  ]
+}

@@ -14,20 +14,7 @@ if [[ ! -x "$VLLM" ]]; then
 fi
 
 read_config() {
-  python3 - "$CONFIG" "$1" <<'PY'
-import sys
-path, key = sys.argv[1], sys.argv[2]
-for line in open(path):
-    line = line.split("#", 1)[0].strip()
-    if not line or ":" not in line:
-        continue
-    name, value = line.split(":", 1)
-    if name.strip() == key:
-        print(value.strip())
-        break
-else:
-    sys.exit(f"missing {key} in {path}")
-PY
+  python3 "$ROOT/scripts/config.py" "$CONFIG" "$1"
 }
 
 MODEL="$(read_config model)"
@@ -40,8 +27,9 @@ SEED="$(read_config seed)"
 NUM_PROMPTS="$(read_config num_prompts)"
 NUM_WARMUPS="$(read_config num_warmups)"
 
-OUT="$ROOT/results/c${CONCURRENCY}"
-mkdir -p "$OUT"
+SESSION="${LAB_SESSION:-$(date -u +%Y%m%dT%H%M%SZ)}"
+OUT="$(python3 "$ROOT/scripts/layout.py" allocate "$ROOT" "$SESSION" "$CONCURRENCY")"
+echo "session=${SESSION} directory=${OUT}"
 
 for RUN in 1 2 3; do
   echo "concurrency=${CONCURRENCY} run=${RUN}"
