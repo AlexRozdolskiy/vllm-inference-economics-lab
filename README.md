@@ -6,6 +6,8 @@ Infrastructure cost follows the hardware-seconds required to produce tokens, not
 
 This repository measures that tradeoff and keeps the raw runs. The first experiment is one model on one Apple M4 laptop. It is a baseline for the method, not a claim about datacenter GPUs.
 
+![Overview of the lab: synthetic requests at concurrency 1, 2, 4, 8, and 16 go through an OpenAI-compatible vLLM API to Qwen3-4B on an Apple M4. Throughput rises from 30.4 to 98.0 tokens per second, hardware occupancy falls from 32,896 to 10,206 seconds per million tokens, and none of the five points meet a 500 ms p95 time-to-first-token objective.](images/inference-economics-overview.png)
+
 ## Problem and motivation
 
 Operators already trade four quantities when they set a concurrency limit:
@@ -61,15 +63,9 @@ Primary session only. The horizontal positions are the five tested settings, not
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  bench["vllm bench serve"] --> api["vLLM 0.35.0<br/>127.0.0.1:8000"]
-  api --> metal["vllm-metal 0.35.0<br/>MLX"]
-  metal --> mac["M4, 16 GB<br/>Qwen3-4B 4-bit"]
-  api --> json["immutable result directory"]
-```
+![Serving workflow: vLLM benchmark workloads at concurrency 1, 2, 4, 8, and 16 enter the vLLM scheduler, then model serving on the Apple Metal backend for Qwen3-4B. Recorded metrics are output tokens per second, end-to-end latency, time to first token, and measurement-window seconds per million output tokens, including queueing.](images/inference-architecture.png)
 
-The client and the server share one machine, so the latency is not a wide-area round trip. Prefix caching is off. Thinking mode is off. Output length is fixed with `ignore_eos`. The workload file [workloads/concurrency-01.yaml](workloads/concurrency-01.yaml) is the configuration for both the server flags and the client.
+The client is `vllm bench serve` against the OpenAI-compatible chat endpoint. The client and the server share one machine, so the latency is not a wide-area round trip. Prefix caching is off. Thinking mode is off. Output length is fixed with `ignore_eos`. The workload file [workloads/concurrency-01.yaml](workloads/concurrency-01.yaml) is the configuration for both the server flags and the client.
 
 ## Reproduction
 
